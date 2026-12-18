@@ -7,3 +7,9 @@ drop/
 
 # Working source dropped in by hand; the site publishes crops of it from assets/.
 incoming/
+
+# Decks read by extract.py that stay local (pass with --deck, or copy here)
+source/_decks/portfolio-2026.pdf
+source/_decks/senior-digital-interactive-designer-2026.pdf
+source/_decks/verizon-portfolio.pdf
+source/_decks/watson-portfolio-2023.pdf

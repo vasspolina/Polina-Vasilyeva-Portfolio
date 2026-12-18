@@ -8,10 +8,11 @@ and every artwork is written out as its own image.
 
 Writes assets/<slug>/*.jpg (full size) + *-1200.jpg (display) and manifest.json.
 
-    python3 extract.py            # all projects
-    python3 extract.py verizon    # just one
+    python3 extract.py                          # all projects
+    python3 extract.py verizon                  # just one
+    python3 extract.py --deck A=path/to/a.pdf   # read deck A from another path
 """
-import json, os, re, sys
+import argparse, json, os, re, sys
 from collections import Counter
 import numpy as np
 import pypdfium2 as pdfium
@@ -860,8 +861,23 @@ def dropped(slug, title, tags, key_ground=True):
     return out
 
 
+def parse_args(argv):
+    ap = argparse.ArgumentParser(description="Cut the artworks out of each deck page.")
+    ap.add_argument("slugs", nargs="*", help="rebuild only these projects")
+    ap.add_argument("--deck", action="append", default=[], metavar="KEY=PATH",
+                    help="read deck KEY (a key of data.SOURCES) from PATH; repeatable")
+    args = ap.parse_args(argv)
+    decks = dict(data.SOURCES)
+    for spec in args.deck:
+        key, sep, path = spec.partition("=")
+        if not sep or key not in decks:
+            ap.error(f"--deck expects KEY=PATH with KEY one of {', '.join(sorted(decks))}")
+        decks[key] = path
+    return args.slugs, decks
+
+
 def main():
-    only = sys.argv[1:]
+    only, sources = parse_args(sys.argv[1:])
     # Read the file in Python and hand pdfium the bytes. Given a path, pdfium
     # opens it through its own C library, which is refused for anything outside
     # the project directory; Python's own open() is not. Same document, and it
@@ -871,13 +887,16 @@ def main():
         # carry on: the projects that do not read it still rebuild, and the
         # ones that do keep the assets and manifest entries they already have.
         try:
-            with open(os.path.expanduser(path), "rb") as fh:
+            full = os.path.expanduser(path)
+            if not os.path.isabs(full):
+                full = os.path.join(ROOT, full)
+            with open(full, "rb") as fh:
                 return pdfium.PdfDocument(fh.read())
         except FileNotFoundError:
             print(f"source unavailable, skipping what needs it: {path}")
             return None
 
-    docs = {k: load(v) for k, v in data.SOURCES.items()}
+    docs = {k: load(v) for k, v in sources.items()}
     os.makedirs(SOURCE, exist_ok=True)
     manifest = {}
 

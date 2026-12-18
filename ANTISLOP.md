@@ -12,9 +12,9 @@ only because a slot looked empty are the failure this file prevents.
 
 | # | Source | Authority |
 |---|---|---|
-| 1 | `~/Desktop/Vasilyeva, Polina_CV 2026.pdf` | Every fact: titles, employers, dates, locations, scope, numbers, education, teaching. The CV wins over everything. |
-| 2 | `~/Downloads/Portfolio_Polina_Vasilyeva_2026.pdf` (81 slides) | What each project *is*: the work shown, its parts, its names. |
-| 3 | `~/Downloads/Polina_Vasilyeva_2026_Senior_Digital_Interactive_Designer.pdf` (107 slides) | Same, deeper on AW / Haworth / Verizon and the passion projects. |
+| 1 | `Vasilyeva, Polina_CV 2026.pdf` | Every fact: titles, employers, dates, locations, scope, numbers, education, teaching. The CV wins over everything. |
+| 2 | `Portfolio_Polina_Vasilyeva_2026.pdf` (81 slides) | What each project *is*: the work shown, its parts, its names. |
+| 3 | `Polina_Vasilyeva_2026_Senior_Digital_Interactive_Designer.pdf` (107 slides) | Same, deeper on AW / Haworth / Verizon and the passion projects. |
 | 4 | `source/_decks/haworth-brand-guidelines.pdf`, `SOURCES["C"]`, `SOURCES["D"]` in `data.py` | Project-specific detail. |
 | 5 | The imagery in `drop/` | Last resort, and only for what is plainly visible. |
 

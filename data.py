@@ -1,6 +1,6 @@
 """Portfolio content. Edit this file, then run:  python3 extract.py && python3 build.py
 
-SOURCES     – the decks the imagery is cut from.
+SOURCES     – the decks the imagery is cut from (override with extract.py --deck).
 PROJECTS    – ordered. Each page entry is (source, page_number, caption, [tags]).
               extract.py cuts each deck page into its individual artworks, so one
               page entry can produce several images on the site.
@@ -68,12 +68,14 @@ INTRO = ("Selected work in product, web, brand, and editorial design for "
 INTRO_NOTE = ("Recent product design for PayPal, Apple, Optum, and Google is "
               "described on the <a href=\"about.html\">about page</a>.")
 
+# Default locations, relative to the repository. Decks too large or too private
+# to commit are not in source/_decks/; pass their paths to extract.py instead:
+#     python3 extract.py --deck A=path/to/portfolio-2026.pdf
 SOURCES = {
-    "A": "/Users/polinavasilyeva/Downloads/Portfolio_Polina_Vasilyeva_2026.pdf",
-    "B": "/Users/polinavasilyeva/Downloads/"
-         "Polina_Vasilyeva_2026_Senior_Digital_Interactive_Designer.pdf",
-    "C": "/Users/polinavasilyeva/Desktop/Verizon portfolio .pdf",
-    "D": "/Users/polinavasilyeva/Desktop/Polina_Vasilyeva_2023_Watson_portfolio.pdf",
+    "A": "source/_decks/portfolio-2026.pdf",
+    "B": "source/_decks/senior-digital-interactive-designer-2026.pdf",
+    "C": "source/_decks/verizon-portfolio.pdf",
+    "D": "source/_decks/watson-portfolio-2023.pdf",
     "E": "source/_decks/haworth-brand-guidelines.pdf",
     "F": "source/_decks/furniture-final-design.pdf",
     "G": "source/_decks/furniture-color-typography.pdf",
